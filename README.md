@@ -1,4 +1,4 @@
-# Electricity Calculator
+# Electricity Consumption Calculator
 
 A simple web page that calculates power, energy and the total electricity charge, based on the voltage, current and current rate entered by the user.
 
