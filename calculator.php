@@ -58,72 +58,96 @@ if (isset($_POST['calculate'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Electricity Consumption Calculator</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f3f2fb;
+        }
+        .card-header {
+            background: linear-gradient(to right, #4e73df, #7b4fd6);
+            color: white;
+        }
+        .btn-purple {
+            background: linear-gradient(to right, #4e73df, #7b4fd6);
+            color: white;
+        }
+        .btn-purple:hover {
+            color: white;
+            opacity: 0.9;
+        }
+        .table thead th {
+            background-color: #5a4fcf;
+            color: white;
+        }
+    </style>
 </head>
 <body>
 
-<div class="container mt-4 mb-5" style="max-width: 700px;">
-    <h1>Electricity Consumption Calculator</h1>
-
-    <?php if ($error != "") { ?>
-        <div class="alert alert-danger"><?php echo $error; ?></div>
-    <?php } ?>
-
-    <form method="post" action="">
-        <div class="form-group">
-            <label for="voltage">Voltage (V)</label>
-            <input type="number" step="any" class="form-control" id="voltage" name="voltage" value="<?php echo htmlspecialchars($voltage); ?>" required>
+<div class="container my-5" style="max-width: 650px;">
+    <div class="card shadow-sm">
+        <div class="card-header text-center">
+            <h3 class="mb-0">Electricity Consumption Calculator</h3>
         </div>
 
-        <div class="form-group">
-            <label for="current">Current (A)</label>
-            <input type="number" step="any" class="form-control" id="current" name="current" value="<?php echo htmlspecialchars($current); ?>" required>
-        </div>
+        <div class="card-body">
+            <?php if ($error != "") { ?>
+                <div class="alert alert-danger"><?php echo $error; ?></div>
+            <?php } ?>
 
-        <div class="form-group">
-            <label for="rate">Current Rate (sen/kWh)</label>
-            <input type="number" step="any" class="form-control" id="rate" name="rate" value="<?php echo htmlspecialchars($rate); ?>" required>
-        </div>
+            <form method="post" action="">
+                <div class="form-group">
+                    <label for="voltage">Voltage (V)</label>
+                    <input type="number" step="any" class="form-control" id="voltage" name="voltage" value="<?php echo htmlspecialchars($voltage); ?>" required>
+                </div>
 
-        <div class="text-center">
-            <button type="submit" name="calculate" class="btn btn-outline-primary">Calculate</button>
-        </div>
-    </form>
+                <div class="form-group">
+                    <label for="current">Current (A)</label>
+                    <input type="number" step="any" class="form-control" id="current" name="current" value="<?php echo htmlspecialchars($current); ?>" required>
+                </div>
 
-    <?php if ($result != null) { ?>
-        <div class="card border-primary mt-5">
-            <div class="card-body text-primary">
-                <h6 class="font-weight-bold">Power : <?php echo $result['power']; ?>kw</h6>
-                <h6 class="font-weight-bold mb-0 mt-3">Rate : <?php echo $result['rate']; ?>RM</h6>
-            </div>
-        </div>
+                <div class="form-group">
+                    <label for="rate">Current Rate (sen/kWh)</label>
+                    <input type="number" step="any" class="form-control" id="rate" name="rate" value="<?php echo htmlspecialchars($rate); ?>" required>
+                </div>
 
-        <table class="table mt-4">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Hour</th>
-                    <th>Energy (kWh)</th>
-                    <th>Total (RM)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php
-                $no = 1;
-                foreach ($result['data'] as $row) {
-                ?>
-                    <tr>
-                        <th><?php echo $no; ?></th>
-                        <td><?php echo $row['hour']; ?></td>
-                        <td><?php echo $row['energy']; ?></td>
-                        <td><?php echo $row['total']; ?></td>
-                    </tr>
-                <?php
-                    $no++;
-                }
-                ?>
-            </tbody>
-        </table>
-    <?php } ?>
+                <button type="submit" name="calculate" class="btn btn-purple btn-block">Calculate</button>
+            </form>
+
+            <?php if ($result != null) { ?>
+                <hr class="my-4">
+
+                <h4>Calculation Result</h4>
+                <p><b>Power:</b> <?php echo $result['power']; ?> kW</p>
+                <p><b>Rate:</b> RM <?php echo $result['rate']; ?></p>
+
+                <table class="table table-bordered table-striped text-center">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Hour</th>
+                            <th>Energy (kWh)</th>
+                            <th>Total (RM)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $no = 1;
+                        foreach ($result['data'] as $row) {
+                        ?>
+                            <tr>
+                                <td><?php echo $no; ?></td>
+                                <td><?php echo $row['hour']; ?></td>
+                                <td><?php echo $row['energy']; ?></td>
+                                <td><?php echo $row['total']; ?></td>
+                            </tr>
+                        <?php
+                            $no++;
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            <?php } ?>
+        </div>
+    </div>
 </div>
 
 </body>
